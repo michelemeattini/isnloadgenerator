@@ -1,0 +1,77 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\csgray\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+
+\f0\fs22 \cf2 \CocoaLigature0 michele@MacBook-Air-di-Michele ~ % hey -z 30s -c 50 http://127.0.0.1:8080/small.json\
+\
+Summary:\
+  Total:	30.0014 secs\
+  Slowest:	0.0126 secs\
+  Fastest:	0.0002 secs\
+  Average:	0.0015 secs\
+  Requests/sec:	55611.4114\
+  \
+  Total data:	26694704 bytes\
+  Size/request:	26 bytes\
+\
+Response time histogram:\
+  0.000 [1]	|\
+  0.001 [993990]	|\uc0\u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \
+  0.003 [4544]	|\
+  0.004 [536]	|\
+  0.005 [172]	|\
+  0.006 [184]	|\
+  0.008 [156]	|\
+  0.009 [173]	|\
+  0.010 [191]	|\
+  0.011 [24]	|\
+  0.013 [29]	|\
+\
+\
+Latency distribution:\
+  10%% in 0.0008 secs\
+  25%% in 0.0009 secs\
+  50%% in 0.0009 secs\
+  75%% in 0.0009 secs\
+  90%% in 0.0009 secs\
+  95%% in 0.0010 secs\
+  99%% in 0.0013 secs\
+\
+Details (average, fastest, slowest):\
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0023 secs\
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs\
+  req write:	0.0000 secs, 0.0000 secs, 0.0002 secs\
+  resp wait:	0.0015 secs, 0.0002 secs, 0.0123 secs\
+  resp read:	0.0000 secs, 0.0000 secs, 0.0011 secs\
+\
+Status code distribution:\
+  [200]	1000000 responses\
+\
+\
+\
+michele@MacBook-Air-di-Michele ~ % wrk -t4 -c50 -d30s --latency http://127.0.0.1:8080/small.json\
+Running 30s test @ http://127.0.0.1:8080/small.json\
+  4 threads and 50 connections\
+  Thread Stats   Avg      Stdev     Max   +/- Stdev\
+    Latency   772.36us  432.61us  23.03ms   98.79%\
+    Req/Sec    15.98k   798.01    16.84k    89.70%\
+  Latency Distribution\
+     50%  739.00us\
+     75%  755.00us\
+     90%  780.00us\
+     99%    1.46ms\
+  1914837 requests in 30.10s, 472.96MB read\
+Requests/sec:  63614.77\
+Transfer/sec:     15.71MB\
+michele@MacBook-Air-di-Michele ~ % echo "GET http://127.0.0.1:8080/small.json" | vegeta attack -rate=1000 -duration=30s | vegeta report\
+Requests      [total, rate, throughput]         30000, 1000.03, 1000.03\
+Duration      [total, attack, wait]             29.999s, 29.999s, 216.959\'b5s\
+Latencies     [min, mean, 50, 90, 95, 99, max]  60.916\'b5s, 2.287ms, 204.115\'b5s, 8.738ms, 10.744ms, 31.404ms, 95.089ms\
+Bytes In      [total, mean]                     480000, 16.00\
+Bytes Out     [total, mean]                     0, 0.00\
+Success       [ratio]                           100.00%\
+Status Codes  [code:count]                      200:30000  \
+Error Set:}
