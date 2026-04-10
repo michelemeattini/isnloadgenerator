@@ -1,0 +1,77 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\csgray\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+
+\f0\fs22 \cf2 \CocoaLigature0 hey -z 30s -c 50 -m POST -H "Content-Type: application/json" -d value123 http://127.0.0.1:8081\
+\
+Summary:\
+  Total:	30.0024 secs\
+  Slowest:	0.0888 secs\
+  Fastest:	0.0000 secs\
+  Average:	0.0019 secs\
+  Requests/sec:	26374.9142\
+  \
+  Total data:	1582624 bytes\
+  Size/request:	2 bytes\
+\
+Response time histogram:\
+  0.000 [1]	|\
+  0.009 [788858]	|\uc0\u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \u9632 \
+  0.018 [2081]	|\
+  0.027 [219]	|\
+  0.036 [73]	|\
+  0.044 [44]	|\
+  0.053 [16]	|\
+  0.062 [9]	|\
+  0.071 [6]	|\
+  0.080 [4]	|\
+  0.089 [1]	|\
+\
+\
+Latency distribution:\
+  10%% in 0.0006 secs\
+  25%% in 0.0007 secs\
+  50%% in 0.0016 secs\
+  75%% in 0.0025 secs\
+  90%% in 0.0037 secs\
+  95%% in 0.0046 secs\
+  99%% in 0.0068 secs\
+\
+Details (average, fastest, slowest):\
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0027 secs\
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs\
+  req write:	0.0000 secs, 0.0000 secs, 0.0030 secs\
+  resp wait:	0.0014 secs, 0.0000 secs, 0.0855 secs\
+  resp read:	0.0005 secs, 0.0000 secs, 0.0742 secs\
+\
+Status code distribution:\
+  [200]	791312 responses\
+\
+wrk -t4 -c50 -d30s -s post.lua --latency http://127.0.0.1:8081\
+Running 30s test @ http://127.0.0.1:8081\
+  4 threads and 50 connections\
+  Thread Stats   Avg      Stdev     Max   +/- Stdev\
+    Latency     1.59ms    1.19ms  14.63ms   82.42%\
+    Req/Sec     8.16k   384.54    13.09k    83.64%\
+  Latency Distribution\
+     50%    1.41ms\
+     75%    2.12ms\
+     90%    3.23ms\
+     99%    5.65ms\
+  977987 requests in 30.10s, 129.64MB read\
+Requests/sec:  32491.50\
+Transfer/sec:      4.31MB\
+\
+michele@MacBook-Air-di-Michele ~ % echo "POST http://127.0.0.1:8081" | vegeta attack -rate=500 -duration=30s -body=payload.json | vegeta report\
+Requests      [total, rate, throughput]         15000, 500.03, 500.03\
+Duration      [total, attack, wait]             29.998s, 29.998s, 285.542\'b5s\
+Latencies     [min, mean, 50, 90, 95, 99, max]  125.458\'b5s, 284.097\'b5s, 292.444\'b5s, 330.717\'b5s, 350.495\'b5s, 418.816\'b5s, 3.734ms\
+Bytes In      [total, mean]                     30000, 2.00\
+Bytes Out     [total, mean]                     135000, 9.00\
+Success       [ratio]                           100.00%\
+Status Codes  [code:count]                      200:15000  \
+Error Set:\
+}
